@@ -67,13 +67,13 @@ public class ControlJugador : MonoBehaviour
 
     private void FixedUpdate()
     {
-        fisica.velocity = new Vector2(movimientoHorizontal * velocidad * multiplicadorVelocidad, fisica.velocity.y);
+        fisica.linearVelocity = new Vector2(movimientoHorizontal * velocidad * multiplicadorVelocidad, fisica.linearVelocity.y);
         // Si vamos hacia la derecha
-        if(fisica.velocity.x>0) sprite.flipX = false;
+        if(fisica.linearVelocity.x>0) sprite.flipX = false;
         // Si vamos hacia la izquierda
-        else if (fisica.velocity.x < 0) sprite.flipX = true;
-        VelocidadX = fisica.velocity.x;
-        VelocidadY = fisica.velocity.y;
+        else if (fisica.linearVelocity.x < 0) sprite.flipX = true;
+        VelocidadX = fisica.linearVelocity.x;
+        VelocidadY = fisica.linearVelocity.y;
 
         AnimarJugador();
 
@@ -94,8 +94,8 @@ public class ControlJugador : MonoBehaviour
     private void AnimarJugador()
     {
         if (!TocandoSuelo()) animacion.Play("jugadorSaltando");
-        else if ((fisica.velocity.x > 1 || fisica.velocity.x < -1) && fisica.velocity.y < 0.01) animacion.Play("jugadorCorriendo");
-        else if ((fisica.velocity.x < 0.5 || fisica.velocity.x > -0.5) && fisica.velocity.y < 0.01) animacion.Play("jugadorParado");
+        else if ((fisica.linearVelocity.x > 1 || fisica.linearVelocity.x < -1) && fisica.linearVelocity.y < 0.01) animacion.Play("jugadorCorriendo");
+        else if ((fisica.linearVelocity.x < 0.5 || fisica.linearVelocity.x > -0.5) && fisica.linearVelocity.y < 0.01) animacion.Play("jugadorParado");
         
     }
 
