@@ -1,29 +1,36 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+/// <summary>
+/// Muestra los resultados finales de la partida en la escena de fin.
+/// </summary>
 public class ControlFinNIvel : MonoBehaviour
 {
     public TextMeshProUGUI mensajeFinalTexto;
     private ControlDatosJuego datosJuego;
-    
-    // Start is called before the first frame update
+
     void Start()
     {
-        datosJuego = GameObject.Find("DatosJuego").GetComponent<ControlDatosJuego>();
-        string mensajeFinal = (datosJuego.Ganado) ? "Has ganado!! " : "Has perdido! ";
-        if (datosJuego.Ganado)
+        // Buscamos el objeto persistente que contiene la puntuación
+        GameObject objetoDatos = GameObject.Find("DatosJuego");
+
+        if (objetoDatos != null)
         {
-            mensajeFinal += "Puntuacion: " + datosJuego.Puntuacion;
+            datosJuego = objetoDatos.GetComponent<ControlDatosJuego>();
+
+            // Construimos el mensaje dinámicamente
+            string mensajeFinal = (datosJuego.Ganado) ? "¡Has ganado! " : "¡Has perdido! ";
+
+            if (datosJuego.Ganado)
+            {
+                mensajeFinal += "\nPuntuación: " + datosJuego.Puntuacion;
+            }
+
+            mensajeFinalTexto.text = mensajeFinal;
         }
-
-        mensajeFinalTexto.text = mensajeFinal;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        else
+        {
+            mensajeFinalTexto.text = "Error: No se encontraron datos.";
+        }
     }
 }
